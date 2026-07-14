@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Anton New Life</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--text:#172033;--muted:#6b7280;--blue:#2557d6;--blue2:#eaf0ff;--green:#1b9c5a;--red:#c33;--line:#e5e7eb}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{position:sticky;top:0;z-index:10;background:linear-gradient(135deg,#173b8f,#3972f6);color:white;padding:16px;box-shadow:0 4px 18px #0002}
+.wrap{max-width:980px;margin:auto;padding:14px}h1{font-size:24px;margin:0}.sub{font-size:13px;opacity:.9;margin-top:3px}
+.nav{display:flex;gap:7px;overflow:auto;margin-top:12px}.nav button{white-space:nowrap;border:0;border-radius:10px;padding:9px 12px;font-weight:750;background:#ffffff22;color:#fff}.nav button.active{background:#fff;color:#2457d6}
+.page{display:none}.page.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:12px;box-shadow:0 4px 14px #0000000b}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.badge{background:var(--blue2);color:var(--blue);padding:5px 9px;border-radius:999px;font-size:12px;font-weight:800}
+.daytabs{display:flex;gap:7px;overflow:auto;margin-bottom:12px}.daytabs button{white-space:nowrap;border:1px solid var(--line);background:#fff;padding:9px 11px;border-radius:10px;font-weight:700}.daytabs button.active{background:var(--blue);color:#fff}
+.item{display:grid;grid-template-columns:72px 1fr auto;gap:9px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0}.time{color:var(--muted);font-size:13px}.title{font-weight:700;cursor:pointer}.open{color:var(--blue);font-size:18px;cursor:pointer;padding:4px 8px}
+.status{display:flex;gap:6px;margin-top:6px}.status button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 8px;font-size:12px}.status .done.active{background:#daf5e5;border-color:#8bd2a9;color:#08763d}.status .miss.active{background:#fde5e5;border-color:#efaaaa;color:#a21616}
+details{border:1px solid var(--line);border-radius:13px;padding:10px 12px;margin:8px 0;background:#fff}summary{font-weight:750;cursor:pointer}table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.progress{height:10px;background:#edf0f5;border-radius:99px;overflow:hidden}.progress div{height:100%;width:0;background:linear-gradient(90deg,#1b9c5a,#55d98d)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kpi{text-align:center}.kpi b{font-size:22px}
+dialog{border:0;border-radius:18px;padding:0;max-width:620px;width:calc(100% - 28px);box-shadow:0 24px 80px #0005}dialog::backdrop{background:#0007}.modal{padding:18px}.close{float:right;border:0;background:#eef2ff;color:#2457d6;border-radius:10px;padding:8px 11px;font-weight:800}
+.small{font-size:12px;color:var(--muted)}textarea,input[type=text],input[type=number]{width:100%;padding:9px;border:1px solid var(--line);border-radius:9px}.warning{background:#fff4e5;border-radius:12px;padding:11px;font-size:13px}
+@media(max-width:650px){.item{grid-template-columns:60px 1fr auto}.kpis{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap" style="padding:0"><h1>Anton New Life</h1><div class="sub">Компактная система: сегодня, подробности по нажатию и отдельная статистика</div>
+<div class="nav">
+<button class="active" onclick="showPage('today',this)">Сегодня</button>
+<button onclick="showPage('week',this)">Неделя</button>
+<button onclick="showPage('workouts',this)">Тренировки</button>
+<button onclick="showPage('stats',this)">Статистика</button>
+<button onclick="showPage('notes',this)">Заметки</button>
+</div></div></header>
+<div class="wrap">
+<section id="today" class="page active"></section>
+<section id="week" class="page"></section>
+<section id="workouts" class="page"></section>
+<section id="stats" class="page"></section>
+<section id="notes" class="page">
+<div class="card"><h2>Мои заметки</h2><textarea id="notesText" rows="12" placeholder="Главные мысли, идеи, корректировки..."></textarea><p class="small">Сохраняется автоматически на этом устройстве.</p></div>
+<div class="card"><h2>Короткие правила</h2>
+<details><summary>Вода</summary><p>400–500 мл утром, затем равномерно в течение дня. Не пить через силу. В тренировочный день добавить воду по жажде.</p></details>
+<details><summary>Кофе</summary><p>1–2 чашки в первой половине дня. Последняя — до 14:00–15:00.</p></details>
+<details><summary>Добавки</summary><p>Омега-3 и D3 — с едой. ZMA — вечером по инструкции. Аргинин — только при запланированном использовании, не обязательный ежедневный пункт. Креатина в системе нет.</p></details>
+<details><summary>Мышцы тазового дна</summary><p>Не выполнять во время мочеиспускания. Начать мягко: 1 подход из 8–10 сокращений, удержание 3 секунды и полное расслабление 5–6 секунд. Один раз в день достаточно на старте. При боли, напряжении таза, проблемах с мочеиспусканием или ухудшении симптомов прекратить и обратиться к урологу/физиотерапевту тазового дна.</p></details>
+</div></section>
+</div>
+
+<dialog id="modal"><div class="modal"><button class="close" onclick="modal.close()">Закрыть</button><h2 id="mTitle"></h2><div id="mBody"></div></div></dialog>
+<script>
+const DAYS={"Понедельник": {"focus": "Зал — День 1", "items": [["07:00", "Подъём", "Стакан воды 400–500 мл, открыть шторы, проветрить комнату."], ["07:02", "Молитва", "Спокойная личная молитва 1–2 минуты."], ["07:05", "Зарядка", "10–12 минут: ходьба на месте, плечи, грудной отдел, кошка-корова, мост, приседания, отжимания, bird dog, планка, лёгкая растяжка."], ["07:18", "Утренний уход", "Умывание мягкой пенкой/гелем, увлажняющий крем, SPF 30–50 перед выходом. Затем контрастный душ и чистка зубов."], ["07:35", "Завтрак", "3 яйца + овсянка 60–80 г + ягоды/банан; либо творог 200 г + фрукт; либо йогурт 250 г + овсянка. Омега-3 и D3 с едой."], ["08:10", "Выход", "Собраться и выйти без спешки."], ["09:00–18:00", "Работа", "Каждые 50–60 минут встать на 2–3 минуты: пройтись, размять плечи, шею и грудной отдел."], ["10:30", "Кофе", "Первая чашка при желании. Всего 1–2 чашки в день, последняя до 14:00–15:00."], ["13:00", "Обед", "Белок 170–220 г + рис/гречка/картофель/паста + овощи."], ["16:00", "Перекус", "Творог/греческий йогурт; либо банан и протеин; либо фрукт и немного орехов."], ["18:30", "Тренировка", "День 1: грудь, плечи, трицепс, кор. Нажми, чтобы открыть полную программу."], ["20:00", "Ужин", "Белок 180–220 г + овощи + углеводы после тренировки."], ["20:45", "CleanStepOn", "Одна конкретная задача: звонок, письмо, контакт или встреча. Главное — законченный результат."], ["21:30", "Чтение", "30 минут книги без телефона."], ["22:00", "Вечерний уход", "Умывание мягким гелем. Увлажняющий крем. Ретиноид — только если уже переносится кожей, постепенно и не каждый вечер; утром обязательно SPF."], ["22:15", "ZMA", "Только в дозировке по инструкции, без дублирования больших доз магния и цинка."], ["22:45", "Сон", "Телефон убрать заранее, лечь до 23:00."]]}, "Вторник": {"focus": "CleanStepOn", "items": [["07:00", "Подъём", "Вода 400–500 мл, свет, проветривание."], ["07:02", "Молитва", "1–2 минуты."], ["07:05", "Зарядка", "10–12 минут по базовому комплексу."], ["07:18", "Утренний уход", "Пенка/гель, крем, SPF, душ, зубы."], ["07:35", "Завтрак", "Белок + сложные углеводы + фрукт. Омега-3 и D3."], ["08:10", "Выход", "Выйти из дома."], ["09:00–18:00", "Работа", "Пять и более коротких разминок за день."], ["10:30", "Кофе", "1-я чашка при желании."], ["13:00", "Обед", "Белок + гарнир + овощи."], ["14:00", "Последний кофе", "После 15:00 кофе не пить."], ["16:00", "Перекус", "Белковый перекус."], ["18:45", "CleanStepOn", "Главный двухчасовой блок: продажи, письма, поиск площадок."], ["21:00", "Свободное время", "Спокойный отдых, прогулка или личные дела."], ["21:30", "Чтение", "30 минут."], ["22:05", "Вечерний уход", "Умывание, крем; ретиноид по плану переносимости."], ["22:45", "Сон", "До 23:00."]]}, "Среда": {"focus": "Зал — День 2", "items": [["07:00", "Подъём", "Вода, свет, проветривание."], ["07:02", "Молитва", "1–2 минуты."], ["07:05", "Зарядка", "Короткий комплекс без утомления."], ["07:18", "Утренний уход", "Умывание, крем, SPF, душ, зубы."], ["07:35", "Завтрак", "Белок + углеводы. Омега-3 и D3."], ["08:10", "Выход", "Выйти из дома."], ["09:00–18:00", "Работа", "Разминки каждый час."], ["13:00", "Обед", "Белок + гарнир + овощи."], ["16:00", "Перекус", "Белковый перекус."], ["18:30", "Тренировка", "День 2: ноги и кор."], ["20:00", "Ужин", "Белок + овощи + углеводы после тренировки."], ["20:45", "CleanStepOn", "Ответы, фиксация контактов, следующий шаг."], ["21:30", "Чтение", "30 минут."], ["22:05", "Вечерний уход", "Умывание и крем."], ["22:45", "Сон", "До 23:00."]]}, "Четверг": {"focus": "CleanStepOn", "items": [["07:00", "Подъём", "Вода, свет, воздух."], ["07:02", "Молитва", "1–2 минуты."], ["07:05", "Зарядка", "10–12 минут."], ["07:18", "Утренний уход", "Умывание, крем, SPF, душ, зубы."], ["07:35", "Завтрак", "Белок + сложные углеводы. Омега-3 и D3."], ["08:10", "Выход", "Выйти."], ["09:00–18:00", "Работа", "Регулярно вставать и двигаться."], ["13:00", "Обед", "Белок + гарнир + овощи."], ["16:00", "Перекус", "Белковый."], ["18:45", "CleanStepOn", "Глубокая работа без отвлечений."], ["21:00", "Свободное время", "Отдых, прогулка, личные дела."], ["21:30", "Чтение", "30 минут."], ["22:05", "Вечерний уход", "Умывание, крем."], ["22:45", "Сон", "До 23:00."]]}, "Пятница": {"focus": "Зал — День 3", "items": [["07:00", "Подъём", "Вода и свет."], ["07:02", "Молитва", "1–2 минуты."], ["07:05", "Зарядка", "10–12 минут."], ["07:18", "Утренний уход", "Умывание, крем, SPF, душ, зубы."], ["07:35", "Завтрак", "Белок + углеводы. Омега-3 и D3."], ["08:10", "Выход", "Выйти."], ["09:00–18:00", "Работа", "Разминки."], ["13:00", "Обед", "Белок + гарнир + овощи."], ["16:00", "Перекус", "Белковый."], ["18:30", "Тренировка", "День 3: спина, плечи, бицепс, шея."], ["20:00", "Ужин", "Белок + овощи + углеводы."], ["20:45", "CleanStepOn", "Коротко подвести итоги недели и зафиксировать следующий шаг."], ["21:30", "Чтение", "30 минут."], ["22:05", "Вечерний уход", "Умывание и крем."], ["22:45", "Сон", "До 23:00."]]}, "Суббота": {"focus": "Кардио + уборка + проект", "items": [["08:00", "Подъём", "Вода, свет."], ["08:02", "Молитва", "1–2 минуты."], ["08:10", "Лёгкая зарядка", "Короткий мобильностный комплекс."], ["08:25", "Уход", "Умывание, крем, SPF."], ["08:40", "Завтрак", "Белок + углеводы. Омега-3 и D3."], ["10:00", "Кардио", "Выбрать: бег 30–35 мин, велосипед 40–45 мин, плавание 30–40 мин или быстрая ходьба/эллипс 35–45 мин."], ["11:30", "Уборка", "Пыль, пол, кухня, ванная, полотенца; постельное бельё по необходимости."], ["13:00", "Обед", "Полноценный приём пищи."], ["15:00", "CleanStepOn", "Стратегический блок до 18:00."], ["18:00", "Свободное время", "Прогулка, встреча, кино, восстановление."], ["21:30", "Чтение", "30 минут."], ["22:05", "Вечерний уход", "Умывание и крем."], ["23:00", "Сон", "Около 23:00."]]}, "Воскресенье": {"focus": "Храм + восстановление", "items": [["08:00–08:30", "Подъём", "Вода и спокойное начало дня."], ["08:02", "Молитва", "1–2 минуты."], ["08:10", "Лёгкая зарядка", "Без нагрузки."], ["08:25", "Уход", "Умывание, крем, SPF."], ["09:00 или 10:00", "Храм", "Служба 60–80 минут. Время уточнять по расписанию храма."], ["После службы", "Завтрак/обед", "Спокойный полноценный приём пищи."], ["День", "Прогулка", "45–90 минут."], ["День", "Свободное время", "Отдых без чувства вины."], ["16:00", "Подготовка недели", "Продукты, одежда, сумка, бытовые мелочи."], ["17:00", "CleanStepOn", "Выбрать три главных результата следующей недели."], ["18:00", "План недели", "Посмотреть расписание и не перегружать его."], ["21:30", "Чтение", "30 минут."], ["22:05", "Вечерний уход", "Умывание и крем."], ["22:45", "Сон", "До 23:00."]]}};
+const WORKOUTS={"День 1 — грудь, плечи, трицепс, кор": [["Разминка", "7–10 минут: дорожка + суставная гимнастика"], ["Жим штанги лёжа", "4 × 6–8, отдых 2 мин"], ["Жим гантелей на наклонной скамье", "3 × 8–10, отдых 90 сек"], ["Жим гантелей сидя", "3 × 8–10, отдых 90 сек"], ["Разведения гантелей в стороны", "4 × 12–15, отдых 60 сек"], ["Разгибания рук на верхнем блоке", "3 × 10–12, отдых 60–75 сек"], ["Планка", "3 × 40–60 сек"], ["Заминка", "5 минут"]], "День 2 — ноги и кор": [["Разминка", "7–10 минут + мобилизация таза"], ["Присед или гакк-присед", "4 × 6–8, отдых 2 мин"], ["Румынская тяга", "3 × 8–10, отдых 2 мин"], ["Выпады назад", "3 × 10 на ногу, отдых 90 сек"], ["Подъёмы на икры", "3 × 12–15"], ["Подъёмы ног в висе", "3 × 8–12"], ["Pallof press", "3 × 10 на сторону"], ["Растяжка", "5–7 минут"]], "День 3 — спина, плечи, бицепс, шея": [["Разминка", "7–10 минут + плечевой пояс"], ["Подтягивания или тяга верхнего блока", "4 × 8–10"], ["Тяга штанги в наклоне", "3 × 8"], ["Face pull", "3 × 15"], ["Арнольд-жим", "3 × 10"], ["Сгибания рук с гантелями", "3 × 10–12"], ["Изометрия шеи", "2 круга: вперёд, назад, в стороны по 10–15 сек"], ["Боковая планка", "2 × 30–45 сек на сторону"], ["Заминка", "5 минут"]]};
+const dayNames=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
+const todayName=dayNames[new Date().getDay()];
+const modal=document.getElementById('modal');
+function storageKey(day,i){return 'a35:'+day+':'+i}
+function getStatus(day,i){return localStorage.getItem(storageKey(day,i))||''}
+function setStatus(day,i,s){localStorage.setItem(storageKey(day,i),s);renderAll()}
+function detailFor(title,detail){
+ let extra='';
+ if(title==='Тренировка'){
+   const map={'Понедельник':'День 1 — грудь, плечи, трицепс, кор','Среда':'День 2 — ноги и кор','Пятница':'День 3 — спина, плечи, бицепс, шея'};
+   const name=map[currentDay];
+   if(name) extra=workoutTable(name);
+ }
+ if(title==='Утренний уход'||title==='Уход') extra=`<h3>Утро</h3><p>Мягкая пенка/гель → увлажняющий крем → SPF 30–50 перед выходом.</p>`;
+ if(title==='Вечерний уход') extra=`<h3>Вечер</h3><p>Мягкий гель → ретиноид только по переносимости и постепенно → увлажняющий крем. Не начинать сразу ежедневно.</p>`;
+ document.getElementById('mTitle').textContent=title;
+ document.getElementById('mBody').innerHTML=`<p>${detail}</p>${extra}`;
+ modal.showModal();
+}
+function workoutTable(name){
+ return `<h3>${name}</h3><table>${WORKOUTS[name].map(x=>`<tr><td><b>${x[0]}</b></td><td>${x[1]}</td></tr>`).join('')}</table><p class="small">Первые 2 недели оставляй около 3 повторов в запасе. Затем 1–2. Не тренируйся постоянно в отказ.</p>`;
+}
+let currentDay=todayName;
+function itemHtml(day,item,i){
+ const s=getStatus(day,i);
+ return `<div class="item"><div class="time">${item[0]}</div><div><div class="title" onclick='detailFor(${JSON.stringify(item[1])},${JSON.stringify(item[2])})'>${item[1]}</div>
+ <div class="status"><button class="done ${s==='done'?'active':''}" onclick="setStatus('${day}',${i},'done')">Сделано</button><button class="miss ${s==='miss'?'active':''}" onclick="setStatus('${day}',${i},'miss')">Не сделано</button></div></div><div class="open" onclick='detailFor(${JSON.stringify(item[1])},${JSON.stringify(item[2])})'>›</div></div>`;
+}
+function dayCard(day){
+ const d=DAYS[day];
+ return `<div class="card"><div class="row"><h2>${day}</h2><span class="badge">${d.focus}</span></div>${d.items.map((x,i)=>itemHtml(day,x,i)).join('')}</div>`;
+}
+function renderToday(){currentDay=todayName;document.getElementById('today').innerHTML=dayCard(todayName)}
+function renderWeek(){
+ document.getElementById('week').innerHTML=`<div class="daytabs">${Object.keys(DAYS).map((d,i)=>`<button class="${d===currentDay?'active':''}" onclick="selectDay('${d}',this)">${d}</button>`).join('')}</div><div id="weekDay">${dayCard(currentDay)}</div>`;
+}
+function selectDay(day,b){currentDay=day;document.querySelectorAll('.daytabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('weekDay').innerHTML=dayCard(day)}
+function renderWorkouts(){
+ document.getElementById('workouts').innerHTML=Object.keys(WORKOUTS).map(n=>`<div class="card"><details open><summary>${n}</summary>${workoutTable(n)}</details></div>`).join('')+`<div class="card"><details><summary>Кардио — 1 раз в неделю</summary><p>Бег 30–35 минут, велосипед 40–45 минут, плавание 30–40 минут или эллипс/быстрая ходьба 35–45 минут. Умеренный разговорный темп.</p></details></div>`;
+}
+function statsData(){
+ let total=0,done=0,miss=0;
+ const per={};
+ Object.entries(DAYS).forEach(([day,d])=>{let td=0,tm=0;d.items.forEach((_,i)=>{total++;let s=getStatus(day,i);if(s==='done'){done++;td++}if(s==='miss'){miss++;tm++}});per[day]={done:td,miss:tm,total:d.items.length}});
+ return {total,done,miss,per};
+}
+function renderStats(){
+ const x=statsData(), rated=x.done+x.miss, pct=rated?Math.round(x.done/rated*100):0;
+ document.getElementById('stats').innerHTML=`<div class="kpis"><div class="card kpi"><span class="small">Выполнение</span><br><b>${pct}%</b><div class="progress"><div style="width:${pct}%"></div></div></div><div class="card kpi"><span class="small">Сделано</span><br><b>${x.done}</b></div><div class="card kpi"><span class="small">Не сделано</span><br><b>${x.miss}</b></div></div>
+ <div class="card"><h2>По дням</h2><table><tr><th>День</th><th>Сделано</th><th>Не сделано</th><th>%</th></tr>${Object.entries(x.per).map(([d,v])=>{let r=v.done+v.miss,p=r?Math.round(v.done/r*100):0;return `<tr><td>${d}</td><td>${v.done}</td><td>${v.miss}</td><td>${p}%</td></tr>`}).join('')}</table></div>
+ <div class="card"><h2>Месячный итог</h2><p>Текущий файл хранит историю отметок на устройстве. В конце месяца можно посмотреть общую дисциплину, а затем нажать кнопку сброса.</p><button onclick="resetStatuses()" style="padding:10px;border:0;border-radius:10px;background:#c33;color:#fff;font-weight:800">Сбросить все отметки</button></div>`;
+}
+function resetStatuses(){if(confirm('Удалить все отметки Сделано/Не сделано?')){Object.keys(localStorage).filter(k=>k.startsWith('a35:')).forEach(k=>localStorage.removeItem(k));renderAll()}}
+function showPage(id,b){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(id==='stats')renderStats()}
+function renderAll(){renderToday();renderWeek();renderWorkouts();renderStats()}
+const nt=document.getElementById('notesText');nt.value=localStorage.getItem('a35:notes')||'';nt.addEventListener('input',()=>localStorage.setItem('a35:notes',nt.value));
+renderAll();
+</script></body></html>
